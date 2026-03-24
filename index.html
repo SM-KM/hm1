@@ -1,12 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title></title>
-		<link href="style.css" rel="stylesheet">
-	</head>
-	<body>
-	
-	</body>
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap"
+		rel="stylesheet">
+	<link href="styles.css" rel="stylesheet">
+</head>
+
+<body>
+	<div class="main-container space-600">
+
+		<div class="content">
+			<div class="calc">
+				<div class="screen">
+					<div>
+						<p class="fg-text">1,240.50 * 3.14159 / [0.5]</p>
+						<p class="tl" id="val">7,794.2</p>
+					</div>
+				</div>
+
+				<div class="boxes">
+					<div id="nums" class="nums">
+					</div>
+					<div class="ops" id="ops">
+					</div>
+				</div>
+			</div>
+
+			<div class="history">
+				<div class="hs">
+					<p class="fg-text">1,240.50 / [0.5]</p>
+					<p class="tl-hs" id="val">484.2</p>
+				</div>
+				<div class="hs">
+					<p class="fg-text">1,240.50 * 3.14159 / [0.5]</p>
+					<p class="tl-hs" id="val">7,794.2</p>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+
 </html>
