@@ -1,17 +1,70 @@
-
 let opss = '';
 let oper = false;
-let reg = '/(\+|-|*|\/)/gm'
+let reg = /(\+|-|\*|\/|\^)/gm
+let history = []
+let invis = '\xa0'
 
 const nums_container = document.getElementById("nums");
 const ops_container = document.getElementById("ops")
 const scr = document.getElementById("val")
+const last_op = document.getElementById("last_op")
+const h = document.getElementById("history")
+
+function calc() {
+	if (typeof opss != "string") return;
+	const [a, op, b] = opss.split(reg)
+	let res;
+
+	switch (op) {
+		case "^":
+			res = Math.pow(Number(a), Number(b));
+			break
+		case "+":
+			res = Number(a) + Number(b)
+			break
+		case "-":
+			res = Number(a) - Number(b)
+			break
+		case "*":
+			res = Number(a) * Number(b)
+			break
+		case "/":
+			res = Number(a) / Number(b)
+			break
+		default:
+			break
+	}
+
+	last_op.innerHTML = opss
+	history = [...history, { last_op: opss, res: res }]
+	const elements = Array.from(history.slice(-6).reverse())
+	update_history(elements)
+
+	if (res % 1 !== 0) {
+		res = res.toFixed(4)
+	}
+
+	opss = ''
+	update_screen(opss)
+	update_screen(res)
+	opss = res;
+	oper = false;
+	console.log(history)
+}
 
 function update_screen(content) {
-	console.log(content.match(reg))
+	if (typeof content === "string") {
+		if (oper) return
+		if (content.match(reg)) oper = true
+	}
+
+	if (content === "=") {
+		calc(opss);
+		return
+	}
 
 	if (content === "AC") {
-		opss = '0';
+		opss = invis;
 		oper = false;
 		scr.innerHTML = opss;
 		return
@@ -19,6 +72,25 @@ function update_screen(content) {
 
 	opss += content
 	scr.innerHTML = opss;
+	if (opss !== '' && typeof opss === "string" && !opss[opss.length - 1].match(reg)) oper = false
+}
+
+function update_history(elements) {
+	h.innerHTML = ""
+	elements.forEach(e => {
+		const cur_cont = document.createElement("div")
+		cur_cont.classList.add("hs")
+		const lop = document.createElement("p")
+		lop.classList.add("fg-text")
+		const res = document.createElement("p")
+		res.classList.add("tl-hs")
+		lop.innerHTML = e.last_op
+		res.innerHTML = e.res
+		cur_cont.appendChild(lop)
+		cur_cont.appendChild(res)
+
+		h.appendChild(cur_cont)
+	});
 }
 
 function create_num(val) {
