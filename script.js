@@ -1,8 +1,11 @@
 let opss = '';
 let oper = false;
-let reg = /(\+|-|\*|\/|\^)/gm
+const reg = /(\+|-|\*|\/|\^)/gm
+const split_r = /(?<=.)(\+|-|\*|\/|\^)/gm
 let history = []
 let invis = '\xa0'
+let decimal_len = 4
+let history_len = -10
 
 const nums_container = document.getElementById("nums");
 const ops_container = document.getElementById("ops")
@@ -12,7 +15,7 @@ const h = document.getElementById("history")
 
 function calc() {
 	if (typeof opss != "string") return;
-	const [a, op, b] = opss.split(reg)
+	const [a, op, b] = opss.split(split_r)
 	let res;
 
 	switch (op) {
@@ -37,11 +40,10 @@ function calc() {
 
 	last_op.innerHTML = opss
 	history = [...history, { last_op: opss, res: res }]
-	const elements = Array.from(history.slice(-6).reverse())
-	update_history(elements)
+	update_history(history.slice(history_len).reverse())
 
 	if (res % 1 !== 0) {
-		res = res.toFixed(4)
+		res = res.toFixed(decimal_len)
 	}
 
 	opss = ''
@@ -49,7 +51,6 @@ function calc() {
 	update_screen(res)
 	opss = res;
 	oper = false;
-	console.log(history)
 }
 
 function update_screen(content) {
@@ -58,8 +59,21 @@ function update_screen(content) {
 		if (content.match(reg)) oper = true
 	}
 
+
+	if (content === "." && opss !== '') {
+		const parts = opss.split(reg)
+		const lastnum = parts[parts.length - 1]
+
+		// if there is a dot already on the expression, check if is before
+		// and operator
+		if (lastnum.includes(".")) return;
+		if (lastnum === "" || lastnum === invis) {
+			opss += "0";
+		}
+	}
+
 	if (content === "=") {
-		calc(opss);
+		calc();
 		return
 	}
 
@@ -69,6 +83,9 @@ function update_screen(content) {
 		scr.innerHTML = opss;
 		return
 	}
+
+	// remove the invis character that messes up with the regex
+	if (opss === invis) opss = ''
 
 	opss += content
 	scr.innerHTML = opss;
@@ -85,10 +102,9 @@ function update_history(elements) {
 		const res = document.createElement("p")
 		res.classList.add("tl-hs")
 		lop.innerHTML = e.last_op
-		res.innerHTML = e.res
+		res.innerHTML = e.res % 1 == 0 ? e.res : e.res.toFixed(decimal_len)
 		cur_cont.appendChild(lop)
 		cur_cont.appendChild(res)
-
 		h.appendChild(cur_cont)
 	});
 }
