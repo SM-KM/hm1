@@ -12,6 +12,7 @@
 	--border-size: 1px;
 	--box-height: 150px;
 	--top-height: 300px;
+	--txt-size: 18px;
 }
 
 .inter-600 {
@@ -128,6 +129,7 @@ body {
 	justify-content: center;
 	align-items: center;
 	color: var(--cr-neutral);
+	font-size: var(--txt-size);
 }
 
 .ops>.op:hover {
@@ -148,6 +150,7 @@ body {
 	background-color: var(--cr-neutral);
 	justify-content: center;
 	align-items: center;
+	font-size: var(--txt-size);
 }
 
 .nums>.num:hover {
